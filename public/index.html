@@ -1011,32 +1011,197 @@
   /* ---------- desktop Analyzer (Solomon 2027-01-01) ----------
      Phone layout below 1024px is untouched: the review grid is a
      plain block stack in the same order as before. On a computer
-     the review becomes two columns — General + board (capped
-     560px) + eval bar sticky on the left; accuracy, graph, key
-     moments and the move list scroll on the right. Analyzer home
-     uses the width as a two-card grid instead of a stretched
-     phone column. */
+     the Analyzer uses the FULL width right of the sidebar (the
+     760px .page-view cap and 1120px .wrap cap are lifted for this
+     view only — they left huge unused bands on a wide monitor
+     and squeezed the accuracy table until it clipped). Review:
+     General + big board (cap min(72vh,720px)) + eval bar sticky
+     on the left; opening, accuracy, graph, key moments and the
+     move list stretch on the right. On very wide screens the
+     General bubble moves beside the board and the side cards go
+     two-up, so no band of the monitor sits empty. */
   @media (min-width:1024px){
+    .topbar-inner{max-width:none; padding:8px 28px}
     body.has-page-tabs:has(#analyzer-view:not([hidden])) .wrap{
-      max-width:1280px}
+      max-width:none; width:100%; padding:18px 28px 56px}
+    #analyzer-view{max-width:none; margin:0}
+    #analyzer-view .page-intro{max-width:96ch}
     #az-home{display:grid; grid-template-columns:1fr 1fr;
-      gap:14px; align-items:start}
-    #az-home > .page-card{margin:0}
+      gap:16px; align-items:start}
+    #az-home > .page-card{margin:0; min-width:0}
     #az-resume-row{grid-column:1 / -1}
     #az-games-card{grid-column:1 / -1}
-    .az-progress-card{max-width:720px; margin-left:auto;
+    .az-games{grid-template-columns:repeat(auto-fill,minmax(380px,1fr))}
+    .az-report-rows{grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
+    .az-progress-card{max-width:900px; margin-left:auto;
       margin-right:auto}
-    .az-review-grid{display:grid; gap:14px; align-items:start;
-      grid-template-columns:minmax(0,640px) minmax(320px,1fr)}
-    .az-review-main{position:sticky; top:16px; margin:0}
+    .az-review-grid{display:grid; gap:18px; align-items:start;
+      grid-template-columns:
+        minmax(0,calc(min(72vh,720px) + 96px)) minmax(380px,1fr)}
+    .az-review-main{position:sticky; top:14px; margin:0; min-width:0}
     .az-review-side{min-width:0}
-    .az-review-side > .page-card{margin:0 0 14px}
-    .az-review-main .az-board-box{max-width:560px}
-    .az-review-main .az-bubble{height:168px}
-    .az-moves{max-height:440px}
-    #az-retry-view .page-card{max-width:680px; margin-left:auto;
+    .az-review-side > .page-card{margin:0 0 16px}
+    .az-review-main .az-board-box{width:100%;
+      max-width:min(72vh,720px)}
+    .az-review-main .az-bubble{height:148px}
+    .az-review-main .az-review-sub{margin-bottom:8px}
+    /* Accuracy table on desktop: wider player shares, no clipped
+       accuracy or move-type labels (Masterstroke stays whole). */
+    .az-table col.az-col-type{width:38%}
+    .az-table col.az-col-player{width:31%}
+    .az-table th, .az-table td{padding:7px 8px}
+    .az-table .az-badge{white-space:nowrap; overflow-wrap:normal;
+      font-size:.85rem; gap:4px}
+    .az-table .az-badge i{width:20px; height:20px}
+    .az-th-acc{font-size:1.65rem}
+    .az-moves{max-height:520px}
+    #az-retry-view .page-card{max-width:920px; margin-left:auto;
       margin-right:auto}
-    #az-retry-view .az-board-box{max-width:560px}
+    #az-retry-view .az-board-box{width:100%;
+      max-width:min(72vh,720px)}
+  }
+  /* Very wide monitors: bubble beside the board (board keeps its
+     full 720px), side cards two-up. */
+  @media (min-width:1900px){
+    .az-review-grid{grid-template-columns:
+      minmax(0,1190px) minmax(440px,1fr)}
+    .az-review-main{display:grid; column-gap:16px; align-items:start;
+      grid-template-columns:minmax(0,1fr) 340px;
+      grid-template-areas:
+        "exit exit"
+        "status status"
+        "head head"
+        "sub sub"
+        "board general"}
+    .az-review-main .az-exit-row{grid-area:exit}
+    .az-review-main .az-share-status{grid-area:status}
+    .az-review-main .az-review-head{grid-area:head}
+    .az-review-main .az-review-sub{grid-area:sub}
+    .az-review-main .az-board-flex{grid-area:board; min-width:0}
+    .az-review-main .az-general{grid-area:general; margin:0;
+      flex-direction:column; align-items:stretch; gap:10px;
+      height:100%}
+    .az-review-main .az-general .general-avatar{
+      width:72px; height:72px}
+    .az-review-main .az-bubble{height:auto; flex:1; min-height:220px}
+    .az-review-side{display:grid; gap:16px; align-items:start;
+      grid-template-columns:1fr 1fr}
+    .az-review-side > .page-card{margin:0; min-width:0}
+    .az-review-side > .az-review-stats{grid-column:1 / -1}
+    .az-review-side > .page-card:last-child{grid-column:1 / -1}
+  }
+  /* Small laptops: two columns would re-squeeze the table, so the
+     review stacks full-width with a big centered board and the
+     side cards two-up below it. */
+  @media (min-width:1024px) and (max-width:1279px){
+    .az-review-grid{grid-template-columns:minmax(0,1fr)}
+    .az-review-main{position:static}
+    .az-review-main .az-board-flex{justify-content:center}
+    .az-review-main .az-board-box{flex:none;
+      width:min(72vh,640px,calc(100% - 40px))}
+    .az-review-side{display:grid; gap:16px; align-items:start;
+      grid-template-columns:1fr 1fr}
+    .az-review-side > .page-card{margin:0; min-width:0}
+    .az-review-side > .az-review-stats{grid-column:1 / -1}
+    .az-review-side > .page-card:last-child{grid-column:1 / -1}
+  }
+
+  /* ---------- desktop: every view full width (Solomon 2027-01-01) ----------
+     Same disease as the Analyzer, everywhere: the 1120px .wrap and
+     760px .page-view caps left dead bands on a wide monitor, and
+     the lesson board (560px under summary + 182px bubble) fell off
+     the bottom of the screen. Desktop now uses the full width
+     right of the sidebar; the lesson board is sized to the
+     viewport height so it is fully visible without scrolling,
+     with the General adjacent and progress/moves in a side panel.
+     Phone (<1024px) untouched. */
+  @media (min-width:1024px){
+    body.has-page-tabs .wrap{max-width:none; width:100%;
+      padding:18px 28px 56px}
+    .page-view{max-width:none; margin:0}
+    /* start / quiz: scale the centered hero up instead of capping */
+    .start-page{max-width:980px}
+    .start-greeting{max-width:720px}
+    .start-intro{max-width:72ch; font-size:1.02rem}
+    .quiz-wrap{max-width:980px}
+    .quiz-options{grid-template-columns:1fr 1fr}
+    .quiz-results{grid-template-columns:1fr 1fr}
+    /* Main / library: Daily Trap and Due-for-review side by side,
+       library cards fill the width */
+    #home-view{display:grid; grid-template-columns:1fr 1fr;
+      gap:0 18px; align-items:start}
+    #home-view > *{min-width:0}
+    #home-view > h2,#home-view > .quiz-retake,
+    #home-view > .lucky-row,#home-view > .lucky-panel,
+    #home-view > .library-tools,#home-view > .progress-summary,
+    #home-view > .meter-legend,#home-view > .library-empty,
+    #home-view > .library{grid-column:1 / -1}
+    .library{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+    /* Settings / Profile: cards two-up, wide cards span */
+    #settings-view,#profile-view{display:grid;
+      grid-template-columns:1fr 1fr; gap:0 18px; align-items:start}
+    #settings-view > h2,#settings-view > .page-intro,
+    #profile-view > h2,#profile-view > .page-intro,
+    #settings-view > .about-card,#profile-view > .profile-stats,
+    #profile-view > .page-card:has(#piece-set-grid){
+      grid-column:1 / -1}
+    #settings-view > .page-card,#profile-view > .page-card{
+      min-width:0}
+    .piece-set-grid{grid-template-columns:repeat(6,1fr)}
+    #game-empty-view .page-card{max-width:900px; margin:24px auto}
+    /* Lesson / Game: compact header row, board fits the viewport */
+    #game-view{display:grid; column-gap:22px; align-items:start;
+      grid-template-columns:minmax(0,1fr) minmax(430px,600px);
+      grid-template-areas:"bar bar" "head mode" "banner banner"
+        "tutor tutor"}
+    #game-view > .game-bar{grid-area:bar; margin-top:0}
+    #game-view > .challenge-banner{grid-area:banner}
+    #tutor-heading{grid-area:head; margin:8px 0 4px; min-width:0}
+    #game-view > .mode-wrap{grid-area:mode; margin:4px 0 8px;
+      min-width:0}
+    .mode-label{display:none}
+    .mode-desc{margin:5px 2px 0; font-size:.88rem}
+    .tutor{grid-area:tutor; margin-top:6px; gap:20px;
+      grid-template-columns:
+        minmax(0,calc(clamp(340px,calc(100dvh - 426px),660px) + 24px))
+        minmax(330px,1fr)}
+    .board-col{max-width:none; margin:0; min-width:0}
+    .opening-summary{margin:0 0 8px}
+    .opening-summary h3{font-size:1.22rem}
+    .opening-summary .opening-idea{font-size:.92rem}
+    .general-bar{margin:0 0 10px}
+    .general-bar .general-bubble{height:122px}
+    .board-wrap{width:clamp(340px,calc(100dvh - 426px),660px);
+      max-width:100%}
+    .board-bar{width:clamp(340px,calc(100dvh - 426px),660px);
+      max-width:100%}
+    .coach{min-width:0; position:sticky; top:14px;
+      max-height:calc(100dvh - 28px); overflow-y:auto}
+    .progress-label{white-space:normal; overflow-wrap:anywhere}
+    .coach .moves{max-height:max(180px,calc(100dvh - 430px))}
+  }
+  /* Wide monitors: General bubble beside the board, board at full
+     size, side panel stretches — no empty right-bottom quadrant. */
+  @media (min-width:1500px){
+    .tutor{grid-template-columns:
+      minmax(0,calc(min(78vh,860px,calc(100dvh - 294px)) + 392px))
+      minmax(380px,1fr)}
+    .board-col{display:grid; column-gap:16px; align-items:start;
+      grid-template-columns:minmax(0,1fr) 340px;
+      grid-template-areas:"summary summary" "board general"
+        "bar general"}
+    .board-col > .opening-summary{grid-area:summary}
+    .board-col > .board-wrap{grid-area:board; width:100%;
+      max-width:min(78vh,860px,calc(100dvh - 294px))}
+    .board-col > .board-bar{grid-area:bar; width:100%;
+      max-width:min(78vh,860px,calc(100dvh - 294px))}
+    .board-col > .general-bar{grid-area:general; margin:0;
+      flex-direction:column; align-items:stretch; gap:10px;
+      height:100%}
+    .board-col > .general-bar .general-avatar{
+      width:76px; height:76px}
+    .board-col > .general-bar .general-bubble{height:auto; flex:1;
+      min-height:240px}
   }
 
   /* ---------- front page fits one phone screen ----------
