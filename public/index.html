@@ -1149,59 +1149,51 @@
       min-width:0}
     .piece-set-grid{grid-template-columns:repeat(6,1fr)}
     #game-empty-view .page-card{max-width:900px; margin:24px auto}
-    /* Lesson / Game: compact header row, board fits the viewport */
-    #game-view{display:grid; column-gap:22px; align-items:start;
-      grid-template-columns:minmax(0,1fr) minmax(430px,600px);
-      grid-template-areas:"bar bar" "head mode" "banner banner"
-        "tutor tutor"}
-    #game-view > .game-bar{grid-area:bar; margin-top:0}
-    #game-view > .challenge-banner{grid-area:banner}
-    #tutor-heading{grid-area:head; margin:8px 0 4px; min-width:0}
-    #game-view > .mode-wrap{grid-area:mode; margin:4px 0 8px;
-      min-width:0}
+    /* Lesson / Game (Solomon 2027-01-01, exact spec): board left,
+       General beside it, and ONE right column stacked
+       Learn/Drill/Play tabs -> lesson name+summary -> move tracker.
+       Tabs are exactly the tracker width (same grid column) and
+       their top is level with the top of the board (same grid row).
+       .tutor/.board-col flatten via display:contents (plain divs,
+       no semantics lost) so every piece is a grid item. */
+    #game-view{display:grid; column-gap:18px; row-gap:0;
+      align-items:start;
+      --lesson-general:clamp(190px,18vw,340px);
+      --lesson-right:clamp(260px,24vw,560px);
+      --lesson-board:min(calc(100dvh - 202px),
+        calc(100vw - 324px - var(--lesson-general)
+             - var(--lesson-right)),1080px);
+      grid-template-columns:var(--lesson-board)
+        var(--lesson-general) minmax(0,1fr);
+      grid-template-areas:"bar bar bar" "head head head"
+        "banner banner banner" "board general mode"
+        "board general summary" "board general coach"
+        "boardbar general coach"}
+    #game-view > .game-bar{grid-area:bar; margin:0 0 4px}
+    #game-view > .challenge-banner{grid-area:banner; margin:0 0 10px}
+    #tutor-heading{grid-area:head; margin:6px 0 10px; min-width:0}
+    #game-view > .mode-wrap{grid-area:mode; margin:0; min-width:0}
     .mode-label{display:none}
     .mode-desc{margin:5px 2px 0; font-size:.88rem}
-    .tutor{grid-area:tutor; margin-top:6px; gap:20px;
-      grid-template-columns:
-        minmax(0,calc(clamp(340px,calc(100dvh - 426px),660px) + 24px))
-        minmax(330px,1fr)}
-    .board-col{max-width:none; margin:0; min-width:0}
-    .opening-summary{margin:0 0 8px}
+    #game-view .tutor,#game-view .board-col{display:contents}
+    #game-view .opening-summary{grid-area:summary; min-width:0;
+      margin:14px 0 12px}
     .opening-summary h3{font-size:1.22rem}
     .opening-summary .opening-idea{font-size:.92rem}
-    .general-bar{margin:0 0 10px}
-    .general-bar .general-bubble{height:122px}
-    .board-wrap{width:clamp(340px,calc(100dvh - 426px),660px);
-      max-width:100%}
-    .board-bar{width:clamp(340px,calc(100dvh - 426px),660px);
-      max-width:100%}
-    .coach{min-width:0; position:sticky; top:14px;
-      max-height:calc(100dvh - 28px); overflow-y:auto}
+    #game-view .board-wrap{grid-area:board; width:100%; min-width:0}
+    #game-view .board-bar{grid-area:boardbar; width:100%;
+      min-width:0; margin-top:10px}
+    #game-view .general-bar{grid-area:general; margin:0;
+      flex-direction:column; align-items:stretch; gap:10px;
+      align-self:stretch; min-width:0}
+    #game-view .general-bar .general-avatar{width:76px; height:76px}
+    #game-view .general-bar .general-bubble{height:auto; flex:1;
+      min-height:240px}
+    #game-view .coach{grid-area:coach; min-width:0;
+      align-self:stretch; max-height:calc(100dvh - 400px);
+      overflow-y:auto}
     .progress-label{white-space:normal; overflow-wrap:anywhere}
     .coach .moves{max-height:max(180px,calc(100dvh - 430px))}
-  }
-  /* Wide monitors: General bubble beside the board, board at full
-     size, side panel stretches — no empty right-bottom quadrant. */
-  @media (min-width:1500px){
-    .tutor{grid-template-columns:
-      minmax(0,calc(min(78vh,860px,calc(100dvh - 294px)) + 392px))
-      minmax(380px,1fr)}
-    .board-col{display:grid; column-gap:16px; align-items:start;
-      grid-template-columns:minmax(0,1fr) 340px;
-      grid-template-areas:"summary summary" "board general"
-        "bar general"}
-    .board-col > .opening-summary{grid-area:summary}
-    .board-col > .board-wrap{grid-area:board; width:100%;
-      max-width:min(78vh,860px,calc(100dvh - 294px))}
-    .board-col > .board-bar{grid-area:bar; width:100%;
-      max-width:min(78vh,860px,calc(100dvh - 294px))}
-    .board-col > .general-bar{grid-area:general; margin:0;
-      flex-direction:column; align-items:stretch; gap:10px;
-      height:100%}
-    .board-col > .general-bar .general-avatar{
-      width:76px; height:76px}
-    .board-col > .general-bar .general-bubble{height:auto; flex:1;
-      min-height:240px}
   }
 
   /* ---------- front page fits one phone screen ----------
