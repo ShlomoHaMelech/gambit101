@@ -1005,6 +1005,37 @@
     .page-tabs button:focus-visible{outline-offset:-3px}
   }
 
+  /* ---------- desktop Analyzer (Solomon 2027-01-01) ----------
+     Phone layout below 1024px is untouched: the review grid is a
+     plain block stack in the same order as before. On a computer
+     the review becomes two columns — General + board (capped
+     560px) + eval bar sticky on the left; accuracy, graph, key
+     moments and the move list scroll on the right. Analyzer home
+     uses the width as a two-card grid instead of a stretched
+     phone column. */
+  @media (min-width:1024px){
+    body.has-page-tabs:has(#analyzer-view:not([hidden])) .wrap{
+      max-width:1280px}
+    #az-home{display:grid; grid-template-columns:1fr 1fr;
+      gap:14px; align-items:start}
+    #az-home > .page-card{margin:0}
+    #az-resume-row{grid-column:1 / -1}
+    #az-games-card{grid-column:1 / -1}
+    .az-progress-card{max-width:720px; margin-left:auto;
+      margin-right:auto}
+    .az-review-grid{display:grid; gap:14px; align-items:start;
+      grid-template-columns:minmax(0,640px) minmax(320px,1fr)}
+    .az-review-main{position:sticky; top:16px; margin:0}
+    .az-review-side{min-width:0}
+    .az-review-side > .page-card{margin:0 0 14px}
+    .az-review-main .az-board-box{max-width:560px}
+    .az-review-main .az-bubble{height:168px}
+    .az-moves{max-height:440px}
+    #az-retry-view .page-card{max-width:680px; margin-left:auto;
+      margin-right:auto}
+    #az-retry-view .az-board-box{max-width:560px}
+  }
+
   /* ---------- front page fits one phone screen ----------
      Portrait phones/tablets below the desktop breakpoint: the start
      page (hero, General greeting, Begin / quiz) is locked to the
@@ -2165,7 +2196,8 @@
     </div>
 
     <div id="az-review" hidden>
-      <div class="page-card">
+     <div class="az-review-grid">
+      <div class="page-card az-review-main">
         <div class="az-exit-row">
           <button class="btn az-share" id="az-share-card" type="button">Share review card</button>
           <button class="btn primary az-exit" id="az-exit" type="button">Exit analysis</button>
@@ -2206,6 +2238,9 @@
             </div>
           </div>
         </div>
+      </div>
+      <div class="az-review-side">
+      <div class="page-card az-review-stats">
         <div class="az-opening" id="az-opening"></div>
         <div class="az-accuracy" id="az-accuracy"></div>
       </div>
@@ -2230,6 +2265,8 @@
           <div class="az-legend-grid" id="az-legend"></div>
         </details>
       </div>
+      </div>
+     </div>
     </div>
 
     <div id="az-retry-view" hidden>
@@ -16327,6 +16364,10 @@ function azFinishAnalysis(review, evals){
   azSetLoading(false);
   azEl("az-progress-card").hidden = true;
   azRenderReview(keepPly);
+  /* Land on the completed review (board included) the moment the
+     run finishes, wherever the loading screen was scrolled to. */
+  if (!azEl("analyzer-view").hidden)
+    window.scrollTo({ top: 0, behavior: "instant" });
   azUpdateTabBadge();
 }
 
@@ -16863,6 +16904,14 @@ function azRenderReview(keepPlyCoach){
   azEl("az-share-card").disabled = !!r.partial;
   azEl("az-review-head").innerHTML = azReviewHeadHtml(r);
   azEl("az-review-sub").innerHTML = azReviewSubHtml(r);
+  /* Board first (Solomon 2027-01-01: the board must show the
+     moment analysis completes, not after a button press). The
+     board used to render last, via azSetPly after the table,
+     graph, key moments and move list — anything slow or failing
+     in those left an empty board frame until a nav/flip button
+     re-rendered it. Render it now; azSetPly below re-renders
+     with coach text and selection state. */
+  azRenderBoard();
   azRenderOpening();
   azRenderLegend();
   /* Accuracy + move-type counts as one comparison table. When a
@@ -17636,7 +17685,11 @@ function renderAnalyzer(){
   }
   azSetLoading(false);
   if (!azEl("az-retry-view").hidden) return;
-  if (az.review && !azEl("az-review").hidden) return;
+  if (az.review && !azEl("az-review").hidden){
+    /* Board must never sit empty on a completed review. */
+    if (!azEl("az-board").children.length) azRenderBoard();
+    return;
+  }
   if (az.review && !az.showHome){
     az.ply = az.review.moves.length;
     azRenderReview();
