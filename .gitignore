@@ -1,0 +1,11 @@
+# Binary assets are decoded from assets-src/*.b64 by build.mjs
+public/assets/apple-touch-icon.png
+public/assets/engine/stockfish-19-lite-single.wasm
+public/assets/favicon.png
+public/assets/gambit-general.webp
+public/assets/icon-192.png
+public/assets/icon-512.png
+public/assets/icon-maskable-512.png
+public/assets/og-image.png
+public/favicon.ico
+public/favicon.png

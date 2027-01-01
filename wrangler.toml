@@ -1,0 +1,12 @@
+# Gambit101 — Cloudflare Pages
+# Deploy (after `npx wrangler login`):  npx wrangler pages deploy
+name = "gambit101"
+pages_build_output_dir = "public"
+compatibility_date = "2026-12-29"
+
+# Optional but recommended: durable feedback/visit storage.
+# Create it once:  npx wrangler kv namespace create GAMBIT_KV
+# then uncomment and paste the id it prints.
+# [[kv_namespaces]]
+# binding = "GAMBIT_KV"
+# id = "PASTE_ID_HERE"

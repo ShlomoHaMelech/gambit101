@@ -1,0 +1,29 @@
+# Gambit101 on Cloudflare Pages.
+# index.html must revalidate so a new deploy is seen immediately
+# (the Vercel parts loader did this with must-revalidate + ?v= busts;
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+/
+  Cache-Control: public, max-age=0, must-revalidate
+# Versioned assets (?v=...) can cache hard.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+  Access-Control-Allow-Origin: *
+/favicon.ico
+  Cache-Control: public, max-age=86400
+/favicon.png
+  Cache-Control: public, max-age=86400
+# Stockfish WASM needs the right MIME (Cloudflare sets it by extension,
+# stated here so it can never regress).
+/assets/engine/*.wasm
+  Content-Type: application/wasm
+# PWA: service worker lives under /assets/ but must control the whole
+# site; manifest needs its MIME type. These follow /assets/* so their
+# Cache-Control wins over the immutable rule above.
+/assets/sw.js
+  Service-Worker-Allowed: /
+  Cache-Control: public, max-age=0, must-revalidate
+  Content-Type: application/javascript; charset=utf-8
+/assets/manifest.webmanifest
+  Content-Type: application/manifest+json; charset=utf-8
+  Cache-Control: public, max-age=0, must-revalidate

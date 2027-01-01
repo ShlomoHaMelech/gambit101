@@ -1,0 +1,4 @@
+# Old Vercel hostnames (bonapartechess/minimaster-*) keep redirecting
+# on Vercel itself; nothing to do here. www -> apex once gambit101.com
+# is attached (also settable in the Cloudflare dashboard).
+https://www.gambit101.com/* https://gambit101.com/:splat 301
