@@ -7,6 +7,6 @@ compatibility_date = "2026-12-29"
 # Optional but recommended: durable feedback/visit storage.
 # Create it once:  npx wrangler kv namespace create GAMBIT_KV
 # then uncomment and paste the id it prints.
-# [[kv_namespaces]]
-# binding = "GAMBIT_KV"
-# id = "PASTE_ID_HERE"
+[[kv_namespaces]]
+binding = "GAMBIT_KV"
+id = "7eb83e52811043229ee7a74b4582b0f1"
