@@ -925,7 +925,10 @@
     border-color:var(--brand)}
   .top-icon-btn:focus-visible{outline:3px solid var(--gold); outline-offset:2px}
   .top-icon-btn svg{display:block}
-  .lang-flag{flex:none; font-size:1.05rem; line-height:1}
+  .lang-flag{flex:none; line-height:1; display:inline-flex}
+  .lang-flag svg{width:20px; height:14px; border-radius:2px;
+    border:1px solid rgba(0,0,0,.18); display:block}
+  .lang-current{display:inline-flex; align-items:center; gap:6px}
   .lang-current{font-weight:800; letter-spacing:.04em; white-space:nowrap}
   @media (max-width:480px){
     .topbar-inner{padding:7px 12px; gap:6px}
@@ -1797,7 +1800,7 @@
         <button type="button" class="lang-toggle" id="lang-toggle"
           aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu"
           aria-labelledby="lang-label lang-current">
-          <span class="lang-current" id="lang-current">🇺🇸 EN</span>
+          <span class="lang-current" id="lang-current"><span class="lang-flag" aria-hidden="true"><svg viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#fff"/><g fill="#b22234"><rect width="20" height="2"/><rect y="4" width="20" height="2"/><rect y="8" width="20" height="2"/><rect y="12" width="20" height="2"/></g><rect width="9" height="7" fill="#3c3b6e"/><g fill="#fff"><circle cx="2" cy="1.8" r=".7"/><circle cx="4.5" cy="1.8" r=".7"/><circle cx="7" cy="1.8" r=".7"/><circle cx="3.2" cy="3.6" r=".7"/><circle cx="5.7" cy="3.6" r=".7"/><circle cx="2" cy="5.4" r=".7"/><circle cx="4.5" cy="5.4" r=".7"/><circle cx="7" cy="5.4" r=".7"/></g></svg></span> EN</span>
           <svg class="lang-chevron" width="14" height="14" viewBox="0 0 24 24"
             fill="none" stroke="currentColor" stroke-width="2.5"
             stroke-linecap="round" stroke-linejoin="round"
@@ -1805,11 +1808,11 @@
         </button>
         <div class="lang-menu" id="lang-menu" role="menu"
           aria-labelledby="lang-label" hidden>
-          <button type="button" role="menuitemradio" tabindex="-1" data-lang="en" aria-checked="true" class="active"><span class="lang-flag" aria-hidden="true">🇺🇸</span><span class="lang-name" lang="en">English</span><span class="lang-code" aria-hidden="true">EN</span><span class="lang-check" aria-hidden="true">&#10003;</span></button>
-          <button type="button" role="menuitemradio" tabindex="-1" data-lang="es" aria-checked="false"><span class="lang-flag" aria-hidden="true">🇪🇸</span><span class="lang-name" lang="es">Español</span><span class="lang-code" aria-hidden="true">ES</span><span class="lang-check" aria-hidden="true">&#10003;</span></button>
-          <button type="button" role="menuitemradio" tabindex="-1" data-lang="ru" aria-checked="false"><span class="lang-flag" aria-hidden="true">🇷🇺</span><span class="lang-name" lang="ru">Русский</span><span class="lang-code" aria-hidden="true">RU</span><span class="lang-check" aria-hidden="true">&#10003;</span></button>
-          <button type="button" role="menuitemradio" tabindex="-1" data-lang="de" aria-checked="false"><span class="lang-flag" aria-hidden="true">🇩🇪</span><span class="lang-name" lang="de">Deutsch</span><span class="lang-code" aria-hidden="true">DE</span><span class="lang-check" aria-hidden="true">&#10003;</span></button>
-          <button type="button" role="menuitemradio" tabindex="-1" data-lang="fr" aria-checked="false"><span class="lang-flag" aria-hidden="true">🇫🇷</span><span class="lang-name" lang="fr">Français</span><span class="lang-code" aria-hidden="true">FR</span><span class="lang-check" aria-hidden="true">&#10003;</span></button>
+          <button type="button" role="menuitemradio" tabindex="-1" data-lang="en" aria-checked="true" class="active"><span class="lang-flag" aria-hidden="true"><svg viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#fff"/><g fill="#b22234"><rect width="20" height="2"/><rect y="4" width="20" height="2"/><rect y="8" width="20" height="2"/><rect y="12" width="20" height="2"/></g><rect width="9" height="7" fill="#3c3b6e"/><g fill="#fff"><circle cx="2" cy="1.8" r=".7"/><circle cx="4.5" cy="1.8" r=".7"/><circle cx="7" cy="1.8" r=".7"/><circle cx="3.2" cy="3.6" r=".7"/><circle cx="5.7" cy="3.6" r=".7"/><circle cx="2" cy="5.4" r=".7"/><circle cx="4.5" cy="5.4" r=".7"/><circle cx="7" cy="5.4" r=".7"/></g></svg></span><span class="lang-name" lang="en">English</span><span class="lang-code" aria-hidden="true">EN</span><span class="lang-check" aria-hidden="true">&#10003;</span></button>
+          <button type="button" role="menuitemradio" tabindex="-1" data-lang="es" aria-checked="false"><span class="lang-flag" aria-hidden="true"><svg viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#f1bf00"/><rect width="20" height="3.5" fill="#aa151b"/><rect y="10.5" width="20" height="3.5" fill="#aa151b"/></svg></span><span class="lang-name" lang="es">Español</span><span class="lang-code" aria-hidden="true">ES</span><span class="lang-check" aria-hidden="true">&#10003;</span></button>
+          <button type="button" role="menuitemradio" tabindex="-1" data-lang="ru" aria-checked="false"><span class="lang-flag" aria-hidden="true"><svg viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#fff"/><rect y="4.67" width="20" height="4.67" fill="#0039a6"/><rect y="9.33" width="20" height="4.67" fill="#d52b1e"/></svg></span><span class="lang-name" lang="ru">Русский</span><span class="lang-code" aria-hidden="true">RU</span><span class="lang-check" aria-hidden="true">&#10003;</span></button>
+          <button type="button" role="menuitemradio" tabindex="-1" data-lang="de" aria-checked="false"><span class="lang-flag" aria-hidden="true"><svg viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#ffce00"/><rect width="20" height="4.67" fill="#000"/><rect y="4.67" width="20" height="4.67" fill="#dd0000"/></svg></span><span class="lang-name" lang="de">Deutsch</span><span class="lang-code" aria-hidden="true">DE</span><span class="lang-check" aria-hidden="true">&#10003;</span></button>
+          <button type="button" role="menuitemradio" tabindex="-1" data-lang="fr" aria-checked="false"><span class="lang-flag" aria-hidden="true"><svg viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#fff"/><rect width="6.67" height="14" fill="#0055a4"/><rect x="13.33" width="6.67" height="14" fill="#ef4135"/></svg></span><span class="lang-name" lang="fr">Français</span><span class="lang-code" aria-hidden="true">FR</span><span class="lang-check" aria-hidden="true">&#10003;</span></button>
         </div>
       </div>
     </div>
@@ -2317,11 +2320,11 @@
     <div class="page-card">
       <h3>Language</h3>
       <div class="settings-lang">
-        <button class="lang-choice" type="button" data-lang-setting="en" aria-pressed="true"><span class="lang-flag" aria-hidden="true">🇺🇸</span><span lang="en">English</span><span class="lang-code" aria-hidden="true">EN</span></button>
-        <button class="lang-choice" type="button" data-lang-setting="es" aria-pressed="false"><span class="lang-flag" aria-hidden="true">🇪🇸</span><span lang="es">Español</span><span class="lang-code" aria-hidden="true">ES</span></button>
-        <button class="lang-choice" type="button" data-lang-setting="ru" aria-pressed="false"><span class="lang-flag" aria-hidden="true">🇷🇺</span><span lang="ru">Русский</span><span class="lang-code" aria-hidden="true">RU</span></button>
-        <button class="lang-choice" type="button" data-lang-setting="de" aria-pressed="false"><span class="lang-flag" aria-hidden="true">🇩🇪</span><span lang="de">Deutsch</span><span class="lang-code" aria-hidden="true">DE</span></button>
-        <button class="lang-choice" type="button" data-lang-setting="fr" aria-pressed="false"><span class="lang-flag" aria-hidden="true">🇫🇷</span><span lang="fr">Français</span><span class="lang-code" aria-hidden="true">FR</span></button>
+        <button class="lang-choice" type="button" data-lang-setting="en" aria-pressed="true"><span class="lang-flag" aria-hidden="true"><svg viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#fff"/><g fill="#b22234"><rect width="20" height="2"/><rect y="4" width="20" height="2"/><rect y="8" width="20" height="2"/><rect y="12" width="20" height="2"/></g><rect width="9" height="7" fill="#3c3b6e"/><g fill="#fff"><circle cx="2" cy="1.8" r=".7"/><circle cx="4.5" cy="1.8" r=".7"/><circle cx="7" cy="1.8" r=".7"/><circle cx="3.2" cy="3.6" r=".7"/><circle cx="5.7" cy="3.6" r=".7"/><circle cx="2" cy="5.4" r=".7"/><circle cx="4.5" cy="5.4" r=".7"/><circle cx="7" cy="5.4" r=".7"/></g></svg></span><span lang="en">English</span><span class="lang-code" aria-hidden="true">EN</span></button>
+        <button class="lang-choice" type="button" data-lang-setting="es" aria-pressed="false"><span class="lang-flag" aria-hidden="true"><svg viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#f1bf00"/><rect width="20" height="3.5" fill="#aa151b"/><rect y="10.5" width="20" height="3.5" fill="#aa151b"/></svg></span><span lang="es">Español</span><span class="lang-code" aria-hidden="true">ES</span></button>
+        <button class="lang-choice" type="button" data-lang-setting="ru" aria-pressed="false"><span class="lang-flag" aria-hidden="true"><svg viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#fff"/><rect y="4.67" width="20" height="4.67" fill="#0039a6"/><rect y="9.33" width="20" height="4.67" fill="#d52b1e"/></svg></span><span lang="ru">Русский</span><span class="lang-code" aria-hidden="true">RU</span></button>
+        <button class="lang-choice" type="button" data-lang-setting="de" aria-pressed="false"><span class="lang-flag" aria-hidden="true"><svg viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#ffce00"/><rect width="20" height="4.67" fill="#000"/><rect y="4.67" width="20" height="4.67" fill="#dd0000"/></svg></span><span lang="de">Deutsch</span><span class="lang-code" aria-hidden="true">DE</span></button>
+        <button class="lang-choice" type="button" data-lang-setting="fr" aria-pressed="false"><span class="lang-flag" aria-hidden="true"><svg viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#fff"/><rect width="6.67" height="14" fill="#0055a4"/><rect x="13.33" width="6.67" height="14" fill="#ef4135"/></svg></span><span lang="fr">Français</span><span class="lang-code" aria-hidden="true">FR</span></button>
       </div>
     </div>
     <div class="page-card">
@@ -26536,9 +26539,14 @@ function setLanguage(lang, remember){
     });
   var current = document.getElementById("lang-current");
   if (current){
-    current.textContent = {en:"\uD83C\uDDFA\uD83C\uDDF8 EN",
-      es:"\uD83C\uDDEA\uD83C\uDDF8 ES", ru:"\uD83C\uDDF7\uD83C\uDDFA RU",
-      de:"\uD83C\uDDE9\uD83C\uDDEA DE", fr:"\uD83C\uDDEB\uD83C\uDDF7 FR"}[lang];
+    /* Inline SVG flags, not emoji: Windows renders flag emoji as
+       bare letter pairs. Clone the menu button's flag + code. */
+    var flagBtn = document.querySelector(
+      ".lang-menu button[data-lang='" + lang + "'] .lang-flag");
+    current.innerHTML = (flagBtn
+      ? "<span class='lang-flag' aria-hidden='true'>" +
+        flagBtn.innerHTML + "</span> " : "") +
+      lang.toUpperCase();
   }
   document.querySelectorAll("[data-lang-setting]").forEach(function(b){
     var on = b.getAttribute("data-lang-setting") === lang;
