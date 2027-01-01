@@ -1055,6 +1055,9 @@
     .az-table .az-badge i{width:20px; height:20px}
     .az-th-acc{font-size:1.65rem}
     .az-moves{max-height:520px}
+    .az-key{grid-template-columns:
+      repeat(auto-fit,minmax(min(340px,100%),1fr))}
+    .az-graph{min-height:120px}
     #az-retry-view .page-card{max-width:920px; margin-left:auto;
       margin-right:auto}
     #az-retry-view .az-board-box{width:100%;
@@ -1085,11 +1088,12 @@
       width:72px; height:72px}
     .az-review-main .az-bubble{height:auto; flex:none;
       min-height:200px; max-height:min(460px,calc(100dvh - 320px))}
+    /* Side cards single column: two-up halves squeezed the eval
+       graph and left Key moments an empty narrow box
+       (Solomon 2027-01-01). */
     .az-review-side{display:grid; gap:16px; align-items:start;
-      grid-template-columns:1fr 1fr}
+      grid-template-columns:minmax(0,1fr)}
     .az-review-side > .page-card{margin:0; min-width:0}
-    .az-review-side > .az-review-stats{grid-column:1 / -1}
-    .az-review-side > .page-card:last-child{grid-column:1 / -1}
   }
   /* Small laptops: two columns would re-squeeze the table, so the
      review stacks full-width with a big centered board and the
@@ -1101,10 +1105,8 @@
     .az-review-main .az-board-box{flex:none;
       width:min(72vh,640px,calc(100% - 40px))}
     .az-review-side{display:grid; gap:16px; align-items:start;
-      grid-template-columns:1fr 1fr}
+      grid-template-columns:minmax(0,1fr)}
     .az-review-side > .page-card{margin:0; min-width:0}
-    .az-review-side > .az-review-stats{grid-column:1 / -1}
-    .az-review-side > .page-card:last-child{grid-column:1 / -1}
   }
 
   /* ---------- desktop: every view full width (Solomon 2027-01-01) ----------
@@ -1732,11 +1734,16 @@
   .az-legend{margin-top:10px}
   .az-legend summary{cursor:pointer; font-weight:800; color:var(--brand-text);
     padding:6px 0}
-  .az-legend-grid{display:grid; grid-template-columns:1fr 1fr; gap:7px 14px;
-    margin-top:8px}
-  @media (max-width:560px){ .az-legend-grid{grid-template-columns:1fr} }
-  .az-legend-item{display:flex; gap:8px; align-items:flex-start;
+  /* Legend: balanced columns with a real minimum width, badge on
+     its own line above the description. The old 1fr 1fr grid with
+     badge-beside-text squeezed descriptions to 1-2 words per line
+     in the desktop side column (Solomon 2027-01-01). */
+  .az-legend-grid{display:grid; gap:12px 18px; margin-top:8px;
+    grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
+  .az-legend-item{display:flex; flex-direction:column; gap:4px;
+    align-items:flex-start; min-width:0;
     font-size:.9rem; color:var(--muted)}
+  .az-legend-desc{min-width:0; overflow-wrap:break-word}
   .az-legend-item .az-badge{margin-top:1px}
   .az-opening{border:1.5px solid var(--gold); background:var(--gold-soft);
     border-radius:12px; padding:12px 14px; margin:12px 0 0}
@@ -1828,6 +1835,7 @@
   .az-graph-legend .az-gl i.az-gl-white{background:#f7f0e1}
   .az-graph-legend .az-gl i.az-gl-black{background:#241a12}
   .az-key{display:grid; gap:8px}
+  .az-key-empty{margin:0; color:var(--muted); font-weight:600}
   .az-key button{display:flex; gap:8px; align-items:center; text-align:left;
     width:100%; border:1px solid var(--line); border-radius:12px;
     background:var(--surface); color:var(--ink); padding:10px 12px;
@@ -14514,7 +14522,7 @@ function azRenderLegend(){
   box.innerHTML = AZ_CAT_ORDER.map(function(cat){
     var c = AZ_CATS[cat];
     return "<div class='az-legend-item'>" + azBadge(cat) +
-      "<span>" + azEsc(c.desc) +
+      "<span class='az-legend-desc'>" + azEsc(c.desc) +
       "</span></div>";
   }).join("");
 }
@@ -17146,14 +17154,36 @@ function azRenderReview(keepPlyCoach){
 }
 function azRenderGraph(){
   var r = az.review, box = azEl("az-graph-box");
-  var n = r.evals.length;
+  var evals = r.evals || [];
   var have = [];
-  for (var hi = 0; hi < n; hi++) if (r.evals[hi]) have.push(hi);
-  if (have.length < 2){ box.innerHTML = ""; return; }
+  for (var hi = 0; hi < evals.length; hi++)
+    if (evals[hi]) have.push(hi);
+  /* Restored/legacy reviews can carry move evals without the
+     evals array: rebuild the curve from evalBefore/AfterCp
+     (White-perspective) instead of leaving the card blank. */
+  if (have.length < 2 && r.moves.length &&
+      r.moves[0].evalBeforeCp !== undefined){
+    evals = [{ cp: r.moves[0].evalBeforeCp }];
+    r.moves.forEach(function(m, i){
+      if (m.evalAfterCp === undefined) return;
+      var ply = i + 1;
+      evals[ply] = { cp: ply % 2 === 0 ? m.evalAfterCp
+                                       : -m.evalAfterCp };
+    });
+    have = [];
+    for (var hj = 0; hj < evals.length; hj++)
+      if (evals[hj]) have.push(hj);
+  }
+  var n = evals.length;
+  if (have.length < 2){
+    box.innerHTML = "<p class='az-key-empty'><span>" +
+      "No big swings to study here.</span></p>";
+    return;
+  }
   var W = 720, H = 180, mid = H / 2;
   function x(i){ return 8 + (W - 16) * i / Math.max(1, n - 1); }
   function y(i){
-    var ev = r.evals[i];
+    var ev = evals[i];
     var cpWhite = (i % 2 === 0) ? ev.cp : -ev.cp;
     /* Position i: side to move alternates from White in a normal
        game; use the move colors when available for FEN starts. */
@@ -17274,29 +17304,48 @@ function azMarkGraphSelection(){
 }
 function azRenderKeyMoments(){
   var r = az.review, box = azEl("az-key");
-  var swings = r.moves.map(function(m, i){ return { m: m, i: i }; })
-    .filter(function(x){ return x.m.cat && azIsSyncedMove(r, x.m) &&
-      (x.m.loss >= 6 ||
-      x.m.cat === "masterstroke" || x.m.cat === "genius"); })
-    .sort(function(a, b){ return b.m.loss - a.m.loss; })
-    .slice(0, 5)
-    .sort(function(a, b){ return a.i - b.i; });
-  if (!swings.length){
-    box.innerHTML = "<p><span>No big swings to study here.</span></p>";
+  /* A moment qualifies on expected-points loss or category, not
+     win% loss alone: an inaccuracy in a won/lost position can
+     lose few win% points and used to vanish, leaving the card
+     empty (Solomon 2027-01-01). Prefer the synced player's
+     moments; if they have none, show the game's biggest swings
+     from either side rather than a blank card. */
+  function qualifies(m){
+    return m.cat && ((m.loss || 0) >= 6 || (m.epLoss || 0) >= 6 ||
+      m.cat === "inaccuracy" || m.cat === "mistake" ||
+      m.cat === "blunder" || m.cat === "missed" ||
+      m.cat === "masterstroke" || m.cat === "genius");
+  }
+  function swings(syncedOnly){
+    return r.moves.map(function(m, i){ return { m: m, i: i }; })
+      .filter(function(x){ return qualifies(x.m) &&
+        (!syncedOnly || azIsSyncedMove(r, x.m)); })
+      .sort(function(a, b){
+        return Math.max(b.m.loss || 0, b.m.epLoss || 0) -
+               Math.max(a.m.loss || 0, a.m.epLoss || 0); })
+      .slice(0, 5)
+      .sort(function(a, b){ return a.i - b.i; });
+  }
+  var list = swings(true);
+  if (!list.length) list = swings(false);
+  if (!list.length){
+    box.innerHTML = "<p class='az-key-empty'><span>" +
+      "No big swings to study here.</span></p>";
     return;
   }
   box.innerHTML = "";
-  swings.forEach(function(x){
+  list.forEach(function(x){
     var item = document.createElement("div");
     item.className = "az-key-item";
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = "az-key-main";
     btn.innerHTML = "<span><b>" + (Math.floor(x.i / 2) + 1) +
-      (x.m.color === "w" ? ". " : "… ") + "</b>" + azSan(x.m.san) +
+      (x.m.color === "w" ? ". " : "\u2026 ") + "</b>" + azSan(x.m.san) +
       "</span>" + azBadge(x.m.cat) +
-      "<span>eval " + azEvalText(x.m.evalBeforeCp) + " → " +
-      azEvalText(x.m.evalAfterCp) + "</span>";
+      (x.m.evalBeforeCp === undefined ? ""
+        : "<span>eval " + azEvalText(x.m.evalBeforeCp) + " \u2192 " +
+          azEvalText(x.m.evalAfterCp) + "</span>");
     btn.addEventListener("click", function(){ azSetPly(x.i + 1); });
     item.appendChild(btn);
     if (!az.analyzing && azRetryOffered(r, x.m)){
