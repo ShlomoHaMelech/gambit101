@@ -1080,10 +1080,11 @@
     .az-review-main .az-board-flex{grid-area:board; min-width:0}
     .az-review-main .az-general{grid-area:general; margin:0;
       flex-direction:column; align-items:stretch; gap:10px;
-      height:100%}
+      align-self:start}
     .az-review-main .az-general .general-avatar{
       width:72px; height:72px}
-    .az-review-main .az-bubble{height:auto; flex:1; min-height:220px}
+    .az-review-main .az-bubble{height:auto; flex:none;
+      min-height:200px; max-height:min(460px,calc(100dvh - 320px))}
     .az-review-side{display:grid; gap:16px; align-items:start;
       grid-template-columns:1fr 1fr}
     .az-review-side > .page-card{margin:0; min-width:0}
@@ -1165,6 +1166,10 @@
              - var(--lesson-right)),1080px);
       grid-template-columns:var(--lesson-board)
         var(--lesson-general) minmax(0,1fr);
+      /* Only the tracker row absorbs the board's extra height, so
+         tabs -> summary -> tracker pack tight with no empty bands
+         (Solomon 2027-01-01); the tracker stretches to fill. */
+      grid-template-rows:auto auto auto auto auto minmax(0,1fr) auto;
       grid-template-areas:"bar bar bar" "head head head"
         "banner banner banner" "board general mode"
         "board general summary" "board general coach"
@@ -1185,15 +1190,21 @@
       min-width:0; margin-top:10px}
     #game-view .general-bar{grid-area:general; margin:0;
       flex-direction:column; align-items:stretch; gap:10px;
-      align-self:stretch; min-width:0}
+      align-self:start; min-width:0}
     #game-view .general-bar .general-avatar{width:76px; height:76px}
-    #game-view .general-bar .general-bubble{height:auto; flex:1;
-      min-height:240px}
+    /* Bubble sized to its content, not stretched to board height;
+       long sections scroll inside past the cap. Beside the board,
+       so growing never moves the board. */
+    #game-view .general-bar .general-bubble{height:auto; flex:none;
+      min-height:200px; max-height:min(460px,calc(100dvh - 320px))}
     #game-view .coach{grid-area:coach; min-width:0;
-      align-self:stretch; max-height:calc(100dvh - 400px);
-      overflow-y:auto}
+      align-self:stretch; min-height:0;
+      display:flex; flex-direction:column; overflow-y:auto}
     .progress-label{white-space:normal; overflow-wrap:anywhere}
-    .coach .moves{max-height:max(180px,calc(100dvh - 430px))}
+    #game-view .coach .movelist{flex:1 1 auto; min-height:80px;
+      display:flex; flex-direction:column}
+    #game-view .coach .moves{flex:1 1 auto; min-height:0;
+      max-height:none; overflow-y:auto; align-content:start}
   }
 
   /* ---------- front page fits one phone screen ----------
